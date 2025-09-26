@@ -10,10 +10,13 @@ function Register() {
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
-    universityName: '',
+    campusName: '',
+    campusLocation: '',
     email: '', // This will serve as our "Verification" ID
     password: '',
     confirmPassword: '',
+    department: '', // For faculty
+    personalEmail: '', // For students
   });
   const [error, setError] = useState('');
 
@@ -37,9 +40,12 @@ function Register() {
       await registerUser({
         first_name: formData.firstName,
         last_name: formData.lastName,
-        university_name: formData.universityName,
+        campus_name: formData.campusName,
+        campus_location: formData.campusLocation,
         email: formData.email,
         password: formData.password,
+        department: formData.department,
+        personal_email: formData.personalEmail,
         role: 'student'
       });
       alert('Registration successful! Please log in.');
@@ -91,13 +97,28 @@ function Register() {
         </FormControl>
 
         <FormControl required>
-          <FormLabel>University Name</FormLabel>
-          <Input name="universityName" type="text" value={formData.universityName} onChange={handleChange} />
+          <FormLabel>Campus Name</FormLabel>
+          <Input name="campusName" type="text" value={formData.campusName} onChange={handleChange} />
+        </FormControl>
+
+        <FormControl>
+          <FormLabel>Campus Location</FormLabel>
+          <Input name="campusLocation" type="text" value={formData.campusLocation} onChange={handleChange} />
         </FormControl>
         
         <FormControl required>
           <FormLabel>Verification (University Email ID)</FormLabel>
           <Input name="email" type="email" value={formData.email} onChange={handleChange} />
+        </FormControl>
+
+        <FormControl>
+          <FormLabel>Personal Email (Optional)</FormLabel>
+          <Input name="personalEmail" type="email" value={formData.personalEmail} onChange={handleChange} />
+        </FormControl>
+
+        <FormControl>
+          <FormLabel>Department (For Faculty)</FormLabel>
+          <Input name="department" type="text" value={formData.department} onChange={handleChange} />
         </FormControl>
 
         <FormControl required error={!!error}>

@@ -5,7 +5,12 @@ from flask_cors import CORS
 from dotenv import load_dotenv
 import os
 from .models import db_sql, db_mongo, bcrypt 
-from .auth import auth_bp # <-- FIX 2: Import the blueprint
+from .auth import auth_bp
+from .campus import campus_bp
+from .clubs import clubs_bp
+from .teams import teams_bp
+from .events import events_bp
+from .documents import documents_bp
 from flask_jwt_extended import JWTManager
 load_dotenv()
 
@@ -34,8 +39,13 @@ def create_app():
     bcrypt.init_app(app)
     jwt = JWTManager(app)
 
-    # --- FIX 2: Register the authentication blueprint ---
+    # --- Register all blueprints ---
     app.register_blueprint(auth_bp, url_prefix='/api/auth')
+    app.register_blueprint(campus_bp, url_prefix='/api/campus')
+    app.register_blueprint(clubs_bp, url_prefix='/api/clubs')
+    app.register_blueprint(teams_bp, url_prefix='/api/teams')
+    app.register_blueprint(events_bp, url_prefix='/api/events')
+    app.register_blueprint(documents_bp, url_prefix='/api/documents')
 
     # Add route to serve React app
     @app.route('/', defaults={'path': ''})
